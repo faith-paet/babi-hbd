@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forever | 21th_Kycxs_Gunther🤍✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="night music-page" style="--final-image: url('assets/8.svg');">
+  <div class="cursor-glow"></div>
+
+
+  <nav class="navbar glass">
+    <a href="index.html" class="logo"> Babi Kycxs❤️</a>
+    <div class="nav-links">
+     <a href="cake.html">Cake</a>
+      <a href="greeting.html">Greetings</a>
+      <a href="letter.html">Letter</a>
+      <a href="memories.html">Memories</a>
+      <a href="reasons.html">Reasons</a>
+      <a href="final.html">Final</a>
+    </div>
+  </nav>
+
+  <!-- 6-Digit Lock Overlay sa music.html -->
+  <div class="pin6-overlay" id="pin6Overlay">
+    <div class="pin6-card">
+      <p class="pin6-kicker">forever chapter</p>
+      <h2>Enter 6-Digit Password</h2>
+      <p class="pin6-sub">Ilagay ang 6-digit password para makita ang Video Memories</p>
+
+      <form id="pin6Form" class="pin6-form">
+        <input
+          type="password"
+          id="pin6Input"
+          class="pin6-input"
+          inputmode="numeric"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          placeholder="• • • • • •"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="pin6-btn">Unlock</button>
+      </form>
+
+      <p class="pin6-error" id="pin6Error" aria-live="polite"></p>
+      <a href="final.html" class="pin6-back">← Back to Final</a>
+    </div>
+  </div>
+
+  <!-- Laman ng music.html (nakatago hangga't hindi tama ang 6-digit password) -->
+  <div class="music-unlocked-content" id="musicUnlockedContent" hidden>
+    <main class="video-gallery-page">
+      <section class="video-gallery-wrap">
+        <p class="script-text reveal">Little moments in motion</p>
+        <h1 class="reveal">Our Video Memories</h1>
+
+        <div class="video-grid-6" id="videoGrid6">
+          <article class="video-card">
+            <div class="video-box">
+              <video src="1.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="video-card-title">Video 1 — Drawing</p>
+          </article>
+
+          <article class="video-card">
+            <div class="video-box">
+              <video src="2.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="video-card-title">Video 2</p>
+          </article>
+
+          <article class="video-card">
+            <div class="video-box">
+              <video src="3.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="video-card-title">Video 3</p>
+          </article>
+
+          <article class="video-card">
+            <div class="video-box">
+              <video src="4.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="video-card-title">Video 4</p>
+          </article>
+
+          <article class="video-card">
+            <div class="video-box">
+              <video src="5.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="video-card-title">Video 5</p>
+          </article>
+
+          <article class="video-card">
+            <div class="video-box">
+              <video src="6.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="video-card-title">Video 6</p>
+          </article>
+
+          <article class="video-card">
+            <div class="video-box">
+              <video src="7.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="video-card-title">Video 7</p>
+          </article>
+
+          <article class="video-card">
+            <div class="video-box">
+              <video src="8.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="video-card-title">Video 8</p>
+          </article>
+
+          <article class="video-card">
+            <div class="video-box">
+              <video src="9.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="video-card-title">Video 9</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Match | Babi Kycxs 🤍</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .game-page {
+      min-height: 100vh;
+      padding: 112px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .game-header .script-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
+      color: #a67c7c;
+      margin-bottom: 4px;
+    }
+
+    .game-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: #3e3232;
+      margin-bottom: 8px;
+    }
+
+    .game-header p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      color: #6b5858;
+      margin-bottom: 20px;
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 22px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      color: #3e3232;
+    }
+
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(62, 50, 50, 0.08);
+      font-weight: 500;
+    }
+
+    .reset-btn {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 999px;
+      background: #3e3232;
+      color: #fffaf5;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(62, 50, 50, 0.16);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .board-wrap {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 250, 245, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: 0 22px 48px rgba(62, 50, 50, 0.12);
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .match-card {
+      aspect-ratio: 3 / 4;
+      perspective: 900px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .match-card.flipped .card-inner,
+    .match-card.matched .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(62, 50, 50, 0.12);
+    }
+
+    .card-back {
+      background: linear-gradient(145deg, #5a4343, #3e3232);
+      color: #fffaf5;
+      border: 3px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .card-back span.heart {
+      font-size: 1.6rem;
+    }
+
+    .card-back span.label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.15rem;
+      opacity: 0.92;
+    }
+
+    .card-front {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      border: 3px solid #ffffff;
+    }
+
+    .card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .match-card.matched .card-front {
+      border-color: #c99a8b;
+      box-shadow: 0 0 0 2px rgba(201, 154, 139, 0.45);
+    }
+
+    .win-banner {
+      display: none;
+      margin-top: 20px;
+      background: rgba(62, 50, 50, 0.94);
+      color: #fffaf5;
+      padding: 18px 22px;
+      border-radius: 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .win-banner.show {
+      display: block;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 22px;
+      color: #5c4b4b;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow"></div>
+  <div class="floating-bg"></div>
+
+  <nav class="navbar glass">
+    <a href="index.html" class="logo">Babi Kycxs❤️</a>
+    <div class="nav-links">
+      <a href="cake.html">Cake</a>
+      <a href="greeting.html">Greetings</a>
+      <a href="letter.html">Letter</a>
+      <a href="memories.html">Memories</a>
+      <a href="reasons.html">Reasons</a>
+      <a href="final.html">Final</a>
+    </div>
+  </nav>
+
+  <main class="game-page">
+    <header class="game-header">
+      <p class="script-text">find his matching moments</p>
+      <h1>Match the Cards to Unlock Your Letter +</h1>
+      <p>I-flip ang mga card at i-match ang magkaparehong photos ni Babi para mabuo ang 6 pairs!</p>
+    </header>
+
+    <div class="game-hud">
+      <div class="hud-pill">Matches: <span id="matchesCount">0</span> / 6</div>
+      <div class="hud-pill">Moves: <span id="movesCount">0</span></div>
+      <button type="button" class="reset-btn" id="resetBtn">Shuffle Again</button>
+    </div>
+
+   <div class="board-wrap">
+      <div class="memory-grid" id="memoryGrid"></div>
+
+      <div class="win-banner" id="winBanner">
+        <a href="letter1.html" class="proceed-letter-btn">
+          <strong>YEAHEY! ANG GALING MO!! 🎉🤍</strong> Pwede mo na iOPEN ang LETTER! 💌
+        </a>
+      </div>
+
+      <!-- DITO ILALAGAY ANG SOUND EFFECTS -->
+      <audio id="matchSound1" src="match1.mp3" preload="auto"></audio>
+<audio id="matchSound2" src="match2.mp3" preload="auto"></audio>
+<audio id="wrongSound1" src="wrong1.mp3" preload="auto"></audio>
+<audio id="wrongSound2" src="wrong2.mp3" preload="auto"></audio>
+    </div>
+    
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </main>
+
+  <footer class="footer">Every card holds a piece of my favorite person ✦</footer>
+
+  <script src="script.js"></script>
+  <script>
+    const matchSounds = [
+  document.getElementById('matchSound1'),
+  document.getElementById('matchSound2')
+].filter(Boolean);
+
+const wrongSounds = [
+  document.getElementById('wrongSound1'),
+  document.getElementById('wrongSound2')
+].filter(Boolean);
+
+function playRandomSfx(list) {
+  if (!list.length) return;
+  const audioEl = list[Math.floor(Math.random() * list.length)];
+  audioEl.currentTime = 0;
+  audioEl.play().catch(() => {});
+
+}
+    // Palitan o dagdagan ang filenames dito ayon sa pictures ng BF mo sa folder mo
+    const bfPhotos = [
+      { id: 'bday', src: 'pictures/b1.jpg', alt: 'Babi Birthday Photo' },
+      { id: 'tulog', src: 'pictures/b2.jpg', alt: 'Babi Sleeping Photo' },
+      { id: 'sipogi', src: 'pictures/b3.jpg', alt: 'Babi Poging Photo' },
+      { id: 'cover', src: 'pictures/b4.jpg', alt: 'Babi Cover Photo' },
+      { id: 'bday2', src: 'pictures/b5.jpg', alt: 'Babi Memory 5' },
+      { id: 'sipogi2', src: 'pictures/b6.jpg', alt: 'Babi Memory 6' }
+    ];
+
+    const grid = document.getElementById('memoryGrid');
+    const matchesCountEl = document.getElementById('matchesCount');
+    const movesCountEl = document.getElementById('movesCount');
+    const winBanner = document.getElementById('winBanner');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+    let matches = 0;
+    let moves = 0;
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildBoard() {
+      grid.innerHTML = '';
+      winBanner.classList.remove('show');
+      firstCard = null;
+      secondCard = null;
+      lockBoard = false;
+      matches = 0;
+      moves = 0;
+      matchesCountEl.textContent = '0';
+      movesCountEl.textContent = '0';
+
+      const deck = shuffle([...bfPhotos, ...bfPhotos]);
+
+      deck.forEach((photo) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'match-card';
+        card.dataset.pairId = photo.id;
+
+        card.innerHTML = `
+          <div class="card-inner">
+            <div class="card-face card-back">
+              <span class="heart">🤍</span>
+              <span class="label">Babi</span>
+            </div>
+            <div class="card-face card-front">
+              <img src="${photo.src}" alt="${photo.alt}" />
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => handleFlip(card));
+        grid.appendChild(card);
+      });
+    }
+
+    function handleFlip(card) {
+      if (lockBoard || card === firstCard || card.classList.contains('matched')) return;
+
+      card.classList.add('flipped');
+
+      if (!firstCard) {
+        firstCard = card;
+        return;
+      }
+
+      secondCard = card;
+      lockBoard = true;
+      moves += 1;
+      movesCountEl.textContent = moves;
+
+      const isMatch = firstCard.dataset.pairId === secondCard.dataset.pairId;
+
+      if (isMatch) {
+        playRandomSfx(matchSounds);
+        firstCard.classList.add('matched');
+        secondCard.classList.add('matched');
+        matches += 1;
+        matchesCountEl.textContent = matches;
+        resetTurn();
+
+        if (matches === bfPhotos.length) {
+          winBanner.classList.add('show');
+        }
+      } else {
+        playRandomSfx(wrongSounds);
+        setTimeout(() => {
+          firstCard.classList.remove('flipped');
+          secondCard.classList.remove('flipped');
+          resetTurn();
+        }, 850);
+      }
+    } // <-- ito yung nawalang closing brace sa code mo
+
+    function resetTurn() {
+      firstCard = null;
+      secondCard = null;
+      lockBoard = false;
+    }
+
+ 
+    resetBtn.addEventListener('click', buildBoard);
+    buildBoard();
+  </script>
+</body>
+</html>
