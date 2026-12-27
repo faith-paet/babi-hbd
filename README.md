@@ -10,4 +10,4 @@ Instead of sending a simple birthday message, you can send a personalised websit
 ## ✨ Live Demo
 
 🔗 **Live Website:**  
-(https://nikitayadav19.github.io/happybirthdaybf/)
+(https://faith-paet.github.io/babi-hbd/)
