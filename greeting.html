@@ -9,134 +9,220 @@
   <style>
     .greetings-page {
       min-height: 100vh;
-      padding: 120px 20px 60px;
+      padding: 124px 20px 72px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      gap: 28px;
+    }
+
+    .greetings-header {
+      max-width: 680px;
     }
 
     .greetings-header .script-text {
       font-family: 'Dancing Script', cursive;
-      font-size: 1.8rem;
-      color: #a67c7c;
-      margin-bottom: 6px;
+      font-size: 1.85rem;
+      color: #9e6f6f;
+      margin-bottom: 4px;
     }
 
     .greetings-header h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(2.4rem, 5vw, 3.8rem);
-      color: #3e3232;
+      color: #2f2424;
+      line-height: 1.08;
       margin-bottom: 10px;
     }
 
-    .greetings-header p.subtitle {
+    .greetings-header .subtitle {
       font-family: 'Poppins', sans-serif;
       font-size: 0.98rem;
-      color: #6b5858;
-      max-width: 600px;
-      margin: 0 auto 32px;
-      line-height: 1.6;
+      color: #5b4a4a;
+      line-height: 1.65;
+      margin: 0 auto;
     }
 
-    /* Malaking Video Container */
     .video-card {
       width: 100%;
       max-width: 960px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 28px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(62, 50, 50, 0.12);
+      background: rgba(255, 252, 249, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 30px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(47, 36, 36, 0.14);
     }
 
-    .video-wrapper {
+    .link-container {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 20px;
+      min-height: 410px;
+      border-radius: 22px;
       overflow: hidden;
-      background: #1c1717;
+      background: #1c1616;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 28px;
+      text-align: center;
     }
 
-    .video-wrapper video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .video-caption {
-      margin-top: 16px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.92rem;
-      color: #5c4b4b;
-    }
-
-    /* Optional Play Overlay Button */
-    .play-overlay {
+    .link-thumb {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      filter: blur(3px) saturate(0.92);
+      transform: scale(1.05);
+    }
+
+    .link-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(24, 18, 18, 0.52) 0%,
+        rgba(24, 18, 18, 0.78) 100%
+      );
+    }
+
+    .link-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      color: #fffaf5;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: rgba(28, 23, 23, 0.45);
-      color: #fffaf5;
-      border: none;
-      cursor: pointer;
-      transition: opacity 0.3s ease;
     }
 
-    .play-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
+    .link-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 250, 245, 0.16);
+      border: 1px solid rgba(255, 250, 245, 0.35);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
 
-    .play-circle {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: rgba(255, 250, 245, 0.92);
-      color: #3e3232;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      padding-left: 5px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    .link-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      line-height: 1.12;
+      font-weight: 600;
       margin-bottom: 12px;
-      transition: transform 0.25s ease;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .play-overlay:hover .play-circle {
-      transform: scale(1.08);
-    }
-
-    .play-label {
+    .link-content p {
       font-family: 'Poppins', sans-serif;
       font-size: 0.95rem;
-      letter-spacing: 0.5px;
+      line-height: 1.65;
+      color: rgba(255, 250, 245, 0.92);
+      max-width: 440px;
+      margin-bottom: 24px;
+    }
+
+    .greeting-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .greeting-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: #fffaf5;
+      color: #2f2424;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .greeting-link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .copy-link-btn {
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 250, 245, 0.45);
+      background: rgba(255, 250, 245, 0.14);
+      color: #fffaf5;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .copy-link-btn:hover {
+      background: rgba(255, 250, 245, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .video-caption {
+      margin: 18px 8px 4px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.93rem;
+      color: #544343;
+      line-height: 1.6;
+      text-align: center;
     }
 
     .back-btn {
-      display: inline-block;
-      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 12px 28px;
       border-radius: 999px;
-      background: #3e3232;
+      background: #352929;
       color: #fffaf5;
       text-decoration: none;
       font-family: 'Poppins', sans-serif;
       font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(53, 41, 41, 0.18);
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     .back-btn:hover {
       transform: translateY(-2px);
-      opacity: 0.92;
+      opacity: 0.94;
+    }
+
+    @media (max-width: 640px) {
+      .greetings-page {
+        padding-top: 108px;
+      }
+
+      .video-card {
+        padding: 14px;
+        border-radius: 24px;
+      }
+
+      .link-container {
+        min-height: 340px;
+        padding: 32px 18px;
+      }
     }
   </style>
 </head>
@@ -161,22 +247,35 @@
       <p class="script-text">a special surprise for you</p>
       <h1>21st Birthday Greetings</h1>
       <p class="subtitle">
-        Click play and watch these warm wishes from the people who love, appreciate, and celebrate you today.
+        Open the greetings compilation to watch warm wishes from the people who love, appreciate, and celebrate you today.
       </p>
     </header>
 
     <section class="video-card">
-      <div class="video-wrapper">
-        <video id="greetingsVideo" controls playsinline preload="metadata" poster="pictures/cover.png">
-          <!-- Palitan ang filename kung iba ang pangalan ng video file mo -->
-          <source src="greetings21.mp4" type="video/mp4" />
-          Hindi suportado ng browser mo ang video playback.
-        </video>
+      <div class="link-container">
+        <img src="pictures/cover.png" alt="21st Birthday Greetings Preview" class="link-thumb" />
+        <div class="link-scrim" aria-hidden="true"></div>
 
-        <button type="button" class="play-overlay" id="playOverlay" aria-label="Play 21st birthday greetings video">
-          <span class="play-circle">▶</span>
-          <span class="play-label">Click to Play Video</span>
-        </button>
+        <div class="link-content">
+          <span class="link-badge">Birthday Greetings Compilation</span>
+          <h2>Watch Your 21st Greetings</h2>
+          <p>
+            Opens the video compilation or shared folder in a new tab so you can watch every message clearly.
+          </p>
+
+          <div class="greeting-actions">
+            <a
+              id="greetingUrl"
+              href="https://drive.google.com/drive/folders/1OuWQKYZbolUZhb70UbGrYKntg85rBenX?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="greeting-link-btn"
+            >
+              Open Greetings Link ↗
+            </a>
+            <button type="button" class="copy-link-btn" id="copyLinkBtn">Copy Link</button>
+          </div>
+        </div>
       </div>
 
       <p class="video-caption">
@@ -191,22 +290,19 @@
 
   <script src="script.js"></script>
   <script>
-    const greetingsVideo = document.getElementById('greetingsVideo');
-    const playOverlay = document.getElementById('playOverlay');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const greetingUrl = document.getElementById('greetingUrl');
 
-    playOverlay?.addEventListener('click', () => {
-      if (!greetingsVideo) return;
-      greetingsVideo.play();
-      playOverlay.classList.add('hidden');
-    });
-
-    greetingsVideo?.addEventListener('play', () => {
-      playOverlay?.classList.add('hidden');
-    });
-
-    greetingsVideo?.addEventListener('pause', () => {
-      if (greetingsVideo.currentTime === 0 || greetingsVideo.ended) {
-        playOverlay?.classList.remove('hidden');
+    copyLinkBtn?.addEventListener('click', async () => {
+      if (!greetingUrl) return;
+      try {
+        await navigator.clipboard.writeText(greetingUrl.href);
+        copyLinkBtn.textContent = 'Copied ✓';
+        setTimeout(() => {
+          copyLinkBtn.textContent = 'Copy Link';
+        }, 1800);
+      } catch {
+        copyLinkBtn.textContent = 'Copy failed';
       }
     });
   </script>
